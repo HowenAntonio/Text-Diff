@@ -6,8 +6,9 @@
   let ignoreSpace = $state(false);
   let ignoreCase = $state(false);
   let showSame = $state(true);
+  let words = $state(false); // false: tandai seluruh baris yang beda; true: tandai juga kata yang beda
 
-  const rows = $derived(diffLines(a, b, { ignoreSpace, ignoreCase }));
+  const rows = $derived(diffLines(a, b, { ignoreSpace, ignoreCase, words }));
   const stats = $derived({
     add: rows.filter((r) => r.type === 'add' || r.type === 'mod').length,
     del: rows.filter((r) => r.type === 'del' || r.type === 'mod').length,
@@ -39,6 +40,12 @@
   <label><input type="checkbox" bind:checked={ignoreSpace} /> Abaikan spasi</label>
   <label><input type="checkbox" bind:checked={ignoreCase} /> Abaikan huruf besar/kecil</label>
   <label><input type="checkbox" bind:checked={showSame} /> Tampilkan baris sama</label>
+  <label>Highlight
+    <select bind:value={words}>
+      <option value={false}>Baris yang beda saja</option>
+      <option value={true}>Baris + kata yang beda</option>
+    </select>
+  </label>
   <button onclick={() => ([a, b] = [b, a])}>Tukar</button>
   {#if a || b}<span class="muted">+{stats.add} −{stats.del}</span>{/if}
 </div>
@@ -72,6 +79,7 @@
   .bar { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin: 12px 0; }
   .bar label { display: flex; gap: 6px; align-items: center; color: var(--muted); }
   .muted { color: var(--muted); }
+  select { font: inherit; color: var(--fg); background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 3px 6px; }
   .diff { border: 1px solid var(--border); border-radius: 6px; overflow: auto; font: 13px/1.5 ui-monospace, Consolas, monospace; }
   .row { display: grid; grid-template-columns: 44px 1fr 44px 1fr; min-width: 600px; }
   .n { text-align: right; padding: 0 8px; color: var(--muted); user-select: none; background: var(--surface); }

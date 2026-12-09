@@ -69,7 +69,7 @@ export function diffLines(textA, textB, opts = {}) {
       const row = { type: l !== undefined && r !== undefined ? 'mod' : l !== undefined ? 'del' : 'add', left: l, right: r };
       if (l !== undefined) row.ln = ++a;
       if (r !== undefined) row.rn = ++b;
-      if (row.type === 'mod') {
+      if (row.type === 'mod' && opts.words !== false) {
         const wa = l.split(/(\s+)/), wb = r.split(/(\s+)/);
         const wops = diffSeq(wa, wb);
         row.lparts = wops.filter((o) => o.type !== 'add').map((o) => ({ t: o.value, c: o.type === 'del' }));
